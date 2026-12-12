@@ -36,7 +36,18 @@ Mettre en relation **candidats**, **entreprises** et **recruteurs** via un back-
 
 ---
 
-## 🚀 Installation rapide
+## 🚀 Choisir un mode d'installation
+
+L'application peut être lancée de deux façons. **Choisissez une seule méthode** : l'installation WAMP et l'installation Docker ont des configurations distinctes.
+
+- **WAMP, sans Docker** : suivez les étapes d'installation locale et la configuration VirtualHost ci-dessous.
+- **Docker** : suivez uniquement le [guide d'installation Docker](README.Docker.md). Il décrit le démarrage de l'application et de MySQL avec Docker Compose, y compris la création du fichier local du mot de passe.
+
+N'appliquez pas les étapes VirtualHost/WAMP à l'installation Docker. Avec Docker, l'application est accessible sur <http://localhost:9000>.
+
+---
+
+## 🖥️ Installation locale avec WAMP (sans Docker)
 
 ```bash
 git clone https://github.com/WilD-codeops/Eportail_Emploi.git
@@ -55,11 +66,14 @@ composer install
 
 Le fichier SQL est ici : `/database/eportailemploi.sql`
 
-> Vous pouvez utiliser votre propre base : adaptez uniquement **config/database.php**.
+- **Avec WAMP** : importez ce fichier dans votre serveur MySQL local et configurez les identifiants dans **config/database.php**.
+- **Avec Docker** : Compose fournit le conteneur MySQL et monte ce fichier pour l'initialisation de la base. Suivez le [guide Docker](README.Docker.md) plutôt que les étapes WAMP.
 
 ---
 
-## 📋 Configuration VirtualHost (WAMP)
+## 📋 Configuration VirtualHost (WAMP uniquement)
+
+Cette configuration concerne uniquement l'installation locale avec WAMP. Elle n'est pas nécessaire pour Docker.
 
 ### Fichier Apache à modifier :
 

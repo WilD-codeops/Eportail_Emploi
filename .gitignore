@@ -1,6 +1,8 @@
 /vendor/
 .env
 /docs/
+# Secret MySQL local pour Docker Compose
+/db/password.txt
 # IDE / système
 .vscode/
 .idea/
